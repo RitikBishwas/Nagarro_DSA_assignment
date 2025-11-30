@@ -6,7 +6,8 @@
 vector<int> topView(TreeNode* root) {
     vector<int> result;
     if (!root) return result;
-
+    // Time Complexity:  O(N)
+   // Space Complexity: O(N)
     // map from horizontal distance to the first encountered node value
     map<int, int> hdMap;
     queue<pair<TreeNode*, int>> q; // pair(node, horizontal distance)

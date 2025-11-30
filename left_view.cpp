@@ -3,13 +3,12 @@
 /*
   leftView - returns values seen from the left side, level by level.
   
-  Time Complexity: O(N) where N = number of nodes visited
-  Space Complexity: O(W) where W = maximum width of the tree (queue size)
 */
 vector<int> leftView(TreeNode* root) {
     vector<int> output;            // result container
     if (!root) return output;      // empty tree -> empty view
-
+    // Time Complexity:  O(N)
+// Space Complexity: O(W)
     queue<TreeNode*> q;            // queue for level-order traversal
     q.push(root);
 

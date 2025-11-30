@@ -3,18 +3,18 @@
 /*
   maxPathSum - finds the maximum path sum in a binary tree .
 
-  Time Complexity: O(N) where N = number of nodes
-  Space Complexity: O(H) where H = tree height (recursion stack)
 */
 
-// global variable to keep track of the maximum sum found so far
+// variable keep track of the maximum sum found so far
 int gMaxPath;
 
 // helper returns the maximum sum of a path starting at current node
 // and going downwards (choosing either left or right branch or none).
+// Time Complexity:  O(N)
+// Space Complexity: O(W)
 int maxPathHelper(TreeNode* node) {
     if (!node) return 0;
-
+     
     // compute best downward path sums from children (ignore negatives)
     int left = max(0, maxPathHelper(node->left));
     int right = max(0, maxPathHelper(node->right));
@@ -37,53 +37,42 @@ int maxPathSum(TreeNode* root) {
 
 
 
-// Explanation:
+                          // Explanation:
 // The goal is to find the maximum path sum between ANY two nodes in the tree.
+// A path can go through left + node + right, or be completely on one side.
 
-// A path can:
-// - Start anywhere
-// - End anywhere
-// - Go down left or right
-// - Or connect both sides through a node
+// For each node, we compute:
+// - best sum from left child
+// - best sum from right child
+// (negative sums are treated as 0 because they reduce the total)
 
-// We use recursion to compute the best "downward" path from each node.
+// Through-path = left + node->val + right
+// This is a candidate for the global maximum.
 
-// For each node:
-// 1. Compute left downward path sum (ignore negatives).
-// 2. Compute right downward path sum (ignore negatives).
-// 3. Sum = node->val + left + right
-//    (this is the best path that passes THROUGH this node)
-
-// We update a global variable gMaxPath with the best path found so far.
-
-// The helper returns only ONE branch upward:
-// node->val + max(left, right)
-
-// The final answer is the maximum path found anywhere in the tree.
+// The helper function returns:
+// node->val + max(bestLeft, bestRight)
+// (this is the best single path going upward)
 
 
-// MAXIMUM PATH SUM EXAMPLE (Using your tree):
-//             1
-//           /   \
-//         7       9
-//       /   \      \
-//      2     6      9
-//           / \      \
-//          5  11      5
+                         // EXAMPLE:
+// For the tree:
+//             -10
+//            /    \
+//           9      20
+//                /    \
+//               15     7
 //
-// Downward sums:
-// - Node 5  → 5
-// - Node 11 → 11
-// - Node 6  → 6 + max(5,11)  = 17
-// - Node 2  → 2
-// - Node 7  → 7 + max(2,17) = 24
-// - Node 9(right) → 9 + 5 = 14
-// - Root 1 → 1 + max(24,14) = 25
+// Downward contributions (ignoring negatives):
+// Node 15 → 15
+// Node 7  → 7
+// Node 20 → 20 + max(15, 7) = 35
+// Node 9  → 9
+// Node -10 → -10 + max(9, 35) = 25   (return value, not final max)
 //
-// Best path found THROUGH a node is at node 6:
-// 5 → 6 → 11  = 22
+// Best path THROUGH a node occurs at node 20:
+// 15 + 20 + 7 = 42
 //
-// The MAXIMUM PATH SUM output will be: 22
+// The MAXIMUM PATH SUM output will be: 42
 //
-// Time Complexity:  O(N) - every node visited once.
-// Space Complexity: O(H) - recursion stack height.
+// Time Complexity:  O(N)
+// Space Complexity: O(H)

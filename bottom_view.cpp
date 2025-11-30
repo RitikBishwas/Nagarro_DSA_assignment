@@ -2,14 +2,13 @@
 
 /*
   bottomView - returns the nodes visible from the bottom.
-  
-  Time Complexity: O(N)
-  Space Complexity: O(N)
+ 
 */
 vector<int> bottomView(TreeNode* root) {
     vector<int> result;
     if (!root) return result;
-
+  // Time Complexity:  O(N)
+// Space Complexity: O(W)
     map<int, int> hdMap;                       // hd -> last seen value
     queue<pair<TreeNode*, int>> q;
     q.push(make_pair(root, 0));

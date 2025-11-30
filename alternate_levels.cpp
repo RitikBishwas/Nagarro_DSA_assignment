@@ -12,7 +12,8 @@ vector<int> alternateLevels(TreeNode* root) {
     queue<TreeNode*> q;
     q.push(root);
     bool take = true; // take the first level, skip the next, etc.
-
+      // Time Complexity:  O(N)
+// Space Complexity: O(W)
     while (!q.empty()) {
         int levelSize = q.size();
         vector<int> levelVals; // store values of this level temporarily

@@ -2,13 +2,13 @@
 
 /*
   rightView - returns values seen from the right side.
-  Similar to leftView but takes the last node from each level.
 
 */
 vector<int> rightView(TreeNode* root) {
     vector<int> output;
     if (!root) return output;
-
+// Time Complexity:  O(N)
+// Space Complexity: O(W)
     queue<TreeNode*> q;
     q.push(root);
 

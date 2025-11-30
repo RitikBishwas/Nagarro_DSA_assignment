@@ -10,10 +10,9 @@ vector<int> alternateLevels(TreeNode*);
 int maxPathSum(TreeNode*);
 
 int main() {
-    // Prompt the user for a level-order input line. The prompt is optional
-    // but helpful when running the program interactively.
+  
     cout << "Enter level-order node values separated by spaces (use 'null' for missing nodes):\n";
-    cout << "Example: 1 7 9 2 6 null 5 5 11\n";
+    
 
     // Build tree from a single line of input (level order with 'null')
     TreeNode* root = buildTreeFromStdin();
